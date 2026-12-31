@@ -14,6 +14,9 @@ class User extends Authenticatable
     protected $authPasswordName = 'password_hash';
     protected $rememberTokenName = '';
 
+    /** Sama dengan nilai bawaan kolom di basis data. */
+    protected $attributes = ['aktif' => true];
+
     protected $fillable = ['nama', 'username', 'password_hash', 'peran', 'aktif'];
     protected $hidden = ['password_hash'];
 

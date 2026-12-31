@@ -18,6 +18,8 @@
                     $m === 'Stok Obat' => route('stok.index'),
                     in_array($m, ['Tagihan', 'Pembayaran', 'Bukti Bayar']) => route('kasir.index'),
                     in_array($m, ['Ringkasan', 'Laporan']) => route('laporan.index'),
+                    $m === 'Jadwal Dokter' => route('jadwal.index'),
+                    $m === 'Kelola Akun' => route('akun.index'),
                     default => null,
                 };
             @endphp

@@ -54,6 +54,8 @@
                 <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'aktif' : '' }}">Dashboard</a>
                 @if (auth()->user()->peran === 'admin')
                     <a href="{{ route('pasien.index') }}" class="{{ request()->routeIs('pasien.*') ? 'aktif' : '' }}">Data Pasien</a>
+                    <a href="{{ route('jadwal.index') }}" class="{{ request()->routeIs('jadwal.*') ? 'aktif' : '' }}">Jadwal Dokter</a>
+                    <a href="{{ route('akun.index') }}" class="{{ request()->routeIs('akun.*') ? 'aktif' : '' }}">Kelola Akun</a>
                 @endif
                 @if (in_array(auth()->user()->peran, ['admin', 'perawat', 'dokter']))
                     <a href="{{ route('antrean.index') }}" class="{{ request()->routeIs('antrean.*') ? 'aktif' : '' }}">Antrean</a>

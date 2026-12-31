@@ -9,7 +9,7 @@ class DashboardController extends Controller
 {
     /** Menu tiap peran, mengikuti matriks hak akses P5. */
     private const MENU = [
-        'admin' => ['Data Pasien', 'Antrean', 'Jadwal Dokter', 'Data Master'],
+        'admin' => ['Data Pasien', 'Antrean', 'Jadwal Dokter', 'Kelola Akun', 'Data Master'],
         'perawat' => ['Antrean', 'Tanda Vital', 'Anamnesis'],
         'dokter' => ['Riwayat Kunjungan', 'Diagnosis', 'Tindakan', 'Resep'],
         'apoteker' => ['Resep Masuk', 'Penyerahan Obat', 'Stok Obat'],
