@@ -16,6 +16,7 @@
                     in_array($m, ['Antrean', 'Tanda Vital', 'Anamnesis', 'Riwayat Kunjungan', 'Diagnosis', 'Tindakan', 'Resep']) => route('antrean.index'),
                     in_array($m, ['Resep Masuk', 'Penyerahan Obat']) => route('resep.index'),
                     $m === 'Stok Obat' => route('stok.index'),
+                    in_array($m, ['Tagihan', 'Pembayaran', 'Bukti Bayar']) => route('kasir.index'),
                     default => null,
                 };
             @endphp

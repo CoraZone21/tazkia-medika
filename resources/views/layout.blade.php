@@ -62,6 +62,9 @@
                     <a href="{{ route('resep.index') }}" class="{{ request()->routeIs('resep.*') ? 'aktif' : '' }}">Resep Masuk</a>
                     <a href="{{ route('stok.index') }}" class="{{ request()->routeIs('stok.*') ? 'aktif' : '' }}">Stok Obat</a>
                 @endif
+                @if (auth()->user()->peran === 'kasir')
+                    <a href="{{ route('kasir.index') }}" class="{{ request()->routeIs('kasir.*') ? 'aktif' : '' }}">Tagihan</a>
+                @endif
             </nav>
             <main>
                 @if (session('sukses')) <p class="ok">{{ session('sukses') }}</p> @endif

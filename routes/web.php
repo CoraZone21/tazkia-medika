@@ -4,6 +4,7 @@ use App\Http\Controllers\AntreanController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FarmasiController;
+use App\Http\Controllers\KasirController;
 use App\Http\Controllers\PasienController;
 use App\Http\Controllers\RekamMedisController;
 use App\Http\Middleware\CekPeran;
@@ -47,5 +48,13 @@ Route::middleware('auth')->group(function () {
         Route::post('/resep/{id}/serah', [FarmasiController::class, 'serah'])->name('resep.serah');
         Route::get('/stok', [FarmasiController::class, 'stok'])->name('stok.index');
         Route::post('/stok', [FarmasiController::class, 'masuk'])->name('stok.masuk');
+    });
+
+    // Kasir (FR-15 s.d. FR-17)
+    Route::middleware(CekPeran::class.':kasir')->group(function () {
+        Route::get('/kasir', [KasirController::class, 'index'])->name('kasir.index');
+        Route::post('/kasir/kunjungan/{id}', [KasirController::class, 'buat'])->name('kasir.buat');
+        Route::get('/kasir/tagihan/{id}', [KasirController::class, 'show'])->name('kasir.show');
+        Route::post('/kasir/tagihan/{id}', [KasirController::class, 'bayar'])->name('kasir.bayar');
     });
 });
