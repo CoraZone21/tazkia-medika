@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\AntreanController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PasienController;
 use App\Http\Middleware\CekPeran;
 use Illuminate\Support\Facades\Route;
 
@@ -17,4 +19,17 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     // Contoh hak akses (FR-23): hanya pimpinan
     Route::get('/laporan', [DashboardController::class, 'index'])->middleware(CekPeran::class.':pimpinan');
+
+    // Pendaftaran (FR-01 s.d. FR-03)
+    Route::middleware(CekPeran::class.':admin')->group(function () {
+        Route::get('/pasien', [PasienController::class, 'index'])->name('pasien.index');
+        Route::get('/pasien/baru', [PasienController::class, 'create'])->name('pasien.create');
+        Route::post('/pasien', [PasienController::class, 'store'])->name('pasien.store');
+        Route::post('/antrean', [AntreanController::class, 'store'])->name('antrean.store');
+    });
+
+    Route::get('/antrean', [AntreanController::class, 'index'])
+        ->middleware(CekPeran::class.':admin,perawat,dokter')->name('antrean.index');
+    Route::patch('/antrean/{id}', [AntreanController::class, 'update'])
+        ->middleware(CekPeran::class.':perawat,dokter')->name('antrean.update');
 });

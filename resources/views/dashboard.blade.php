@@ -4,8 +4,24 @@
     <h2>Dashboard {{ ucfirst(auth()->user()->peran) }}</h2>
 
     <div class="grid">
+        <div class="kartu"><small>Total pasien</small><span class="angka">{{ \App\Models\Pasien::count() }}</span></div>
+        <div class="kartu"><small>Antrean hari ini</small><span class="angka">{{ \App\Models\Kunjungan::where('tgl_kunjungan', \App\Http\Controllers\AntreanController::tanggal())->count() }}</span></div>
+    </div>
+
+    <div class="grid">
         @foreach ($menu as $m)
-            <div class="kartu"><b>{{ $m }}</b><small>Modul belum dibuat</small></div>
+            @php
+                $tujuan = match (true) {
+                    $m === 'Data Pasien' => route('pasien.index'),
+                    $m === 'Antrean' => route('antrean.index'),
+                    default => null,
+                };
+            @endphp
+            @if ($tujuan)
+                <a class="kartu" href="{{ $tujuan }}"><b>{{ $m }}</b><small>Buka</small></a>
+            @else
+                <div class="kartu"><b>{{ $m }}</b><small>Modul belum dibuat</small></div>
+            @endif
         @endforeach
     </div>
 

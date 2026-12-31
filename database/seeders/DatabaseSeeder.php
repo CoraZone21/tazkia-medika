@@ -17,5 +17,7 @@ class DatabaseSeeder extends Seeder
                 ['nama' => ucfirst($peran).' Contoh', 'password_hash' => $sandi, 'peran' => $peran, 'aktif' => true]
             );
         }
+
+        $this->call(PoliSeeder::class);
     }
 }
