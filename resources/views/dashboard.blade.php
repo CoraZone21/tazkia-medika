@@ -13,7 +13,7 @@
             @php
                 $tujuan = match (true) {
                     $m === 'Data Pasien' => route('pasien.index'),
-                    $m === 'Antrean' => route('antrean.index'),
+                    in_array($m, ['Antrean', 'Tanda Vital', 'Anamnesis', 'Riwayat Kunjungan', 'Diagnosis', 'Tindakan', 'Resep']) => route('antrean.index'),
                     default => null,
                 };
             @endphp

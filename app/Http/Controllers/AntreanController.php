@@ -11,9 +11,6 @@ class AntreanController extends Controller
 {
     private const ZONA = 'Asia/Jakarta';
 
-    /** Usulan P5: perawat memanggil pasien, dokter menyelesaikan. [status lama, status baru] */
-    private const ALUR = ['perawat' => ['menunggu', 'diperiksa'], 'dokter' => ['diperiksa', 'selesai']];
-
     public static function tanggal(): string
     {
         return today(self::ZONA)->toDateString();
@@ -31,7 +28,7 @@ class AntreanController extends Controller
             ->get(['j.id_jadwal', 'j.id_poli', 'j.jam_mulai', 'j.jam_selesai', 'poli.nama_poli', 'd.nama as dokter']);
     }
 
-    public function index(Request $request)
+    public function index()
     {
         $antrean = DB::table('kunjungan as k')
             ->join('pasien as p', 'p.id_pasien', '=', 'k.id_pasien')
@@ -41,10 +38,7 @@ class AntreanController extends Controller
             ->orderBy('poli.nama_poli')->orderBy('k.nomor_antrean')
             ->get(['k.id_kunjungan', 'k.nomor_antrean', 'k.status_antrean', 'p.nama', 'p.no_rm', 'poli.nama_poli']);
 
-        return view('antrean.index', [
-            'antrean' => $antrean,
-            'alur' => self::ALUR[$request->user()->peran] ?? null,
-        ]);
+        return view('antrean.index', ['antrean' => $antrean]);
     }
 
     public function store(Request $request)
@@ -93,16 +87,5 @@ class AntreanController extends Controller
         }
 
         return redirect()->route('antrean.index')->with('sukses', "Antrean nomor {$nomor} di {$jadwal->nama_poli} berhasil dibuat.");
-    }
-
-    public function update(Request $request, int $id)
-    {
-        [$dari, $ke] = self::ALUR[$request->user()->peran];
-
-        $berubah = Kunjungan::whereKey($id)->where('status_antrean', $dari)->update(['status_antrean' => $ke]);
-
-        return $berubah
-            ? back()->with('sukses', "Status antrean menjadi {$ke}.")
-            : back()->withErrors(['status' => 'Status antrean sudah berubah. Muat ulang halaman.']);
     }
 }

@@ -18,6 +18,6 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        $this->call(PoliSeeder::class);
+        $this->call([PoliSeeder::class, MasterMedisSeeder::class]);
     }
 }

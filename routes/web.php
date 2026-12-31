@@ -4,6 +4,7 @@ use App\Http\Controllers\AntreanController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PasienController;
+use App\Http\Controllers\RekamMedisController;
 use App\Http\Middleware\CekPeran;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +31,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/antrean', [AntreanController::class, 'index'])
         ->middleware(CekPeran::class.':admin,perawat,dokter')->name('antrean.index');
-    Route::patch('/antrean/{id}', [AntreanController::class, 'update'])
-        ->middleware(CekPeran::class.':perawat,dokter')->name('antrean.update');
+
+    // Rekam medis (FR-06, FR-07, FR-09, FR-10). Admin tidak diberi akses.
+    Route::get('/rekam/{id}', [RekamMedisController::class, 'show'])
+        ->middleware(CekPeran::class.':perawat,dokter')->name('rekam.show');
+    Route::post('/rekam/{id}/vital', [RekamMedisController::class, 'vital'])
+        ->middleware(CekPeran::class.':perawat')->name('rekam.vital');
+    Route::post('/rekam/{id}/periksa', [RekamMedisController::class, 'periksa'])
+        ->middleware(CekPeran::class.':dokter')->name('rekam.periksa');
 });
