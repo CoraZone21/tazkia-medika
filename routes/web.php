@@ -3,6 +3,7 @@
 use App\Http\Controllers\AntreanController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FarmasiController;
 use App\Http\Controllers\PasienController;
 use App\Http\Controllers\RekamMedisController;
 use App\Http\Middleware\CekPeran;
@@ -39,4 +40,12 @@ Route::middleware('auth')->group(function () {
         ->middleware(CekPeran::class.':perawat')->name('rekam.vital');
     Route::post('/rekam/{id}/periksa', [RekamMedisController::class, 'periksa'])
         ->middleware(CekPeran::class.':dokter')->name('rekam.periksa');
+
+    // Farmasi (FR-11 s.d. FR-14)
+    Route::middleware(CekPeran::class.':apoteker')->group(function () {
+        Route::get('/resep', [FarmasiController::class, 'resep'])->name('resep.index');
+        Route::post('/resep/{id}/serah', [FarmasiController::class, 'serah'])->name('resep.serah');
+        Route::get('/stok', [FarmasiController::class, 'stok'])->name('stok.index');
+        Route::post('/stok', [FarmasiController::class, 'masuk'])->name('stok.masuk');
+    });
 });

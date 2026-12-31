@@ -58,6 +58,10 @@
                 @if (in_array(auth()->user()->peran, ['admin', 'perawat', 'dokter']))
                     <a href="{{ route('antrean.index') }}" class="{{ request()->routeIs('antrean.*') ? 'aktif' : '' }}">Antrean</a>
                 @endif
+                @if (auth()->user()->peran === 'apoteker')
+                    <a href="{{ route('resep.index') }}" class="{{ request()->routeIs('resep.*') ? 'aktif' : '' }}">Resep Masuk</a>
+                    <a href="{{ route('stok.index') }}" class="{{ request()->routeIs('stok.*') ? 'aktif' : '' }}">Stok Obat</a>
+                @endif
             </nav>
             <main>
                 @if (session('sukses')) <p class="ok">{{ session('sukses') }}</p> @endif
