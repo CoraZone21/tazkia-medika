@@ -65,6 +65,9 @@
                 @if (auth()->user()->peran === 'kasir')
                     <a href="{{ route('kasir.index') }}" class="{{ request()->routeIs('kasir.*') ? 'aktif' : '' }}">Tagihan</a>
                 @endif
+                @if (auth()->user()->peran === 'pimpinan')
+                    <a href="{{ route('laporan.index') }}" class="{{ request()->routeIs('laporan.*') ? 'aktif' : '' }}">Laporan</a>
+                @endif
             </nav>
             <main>
                 @if (session('sukses')) <p class="ok">{{ session('sukses') }}</p> @endif

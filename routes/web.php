@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FarmasiController;
 use App\Http\Controllers\KasirController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PasienController;
 use App\Http\Controllers\RekamMedisController;
 use App\Http\Middleware\CekPeran;
@@ -20,8 +21,9 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-    // Contoh hak akses (FR-23): hanya pimpinan
-    Route::get('/laporan', [DashboardController::class, 'index'])->middleware(CekPeran::class.':pimpinan');
+    // Laporan (FR-18 s.d. FR-21): hanya pimpinan
+    Route::get('/laporan', [LaporanController::class, 'index'])->middleware(CekPeran::class.':pimpinan')->name('laporan.index');
+    Route::get('/laporan/csv', [LaporanController::class, 'csv'])->middleware(CekPeran::class.':pimpinan')->name('laporan.csv');
 
     // Pendaftaran (FR-01 s.d. FR-03)
     Route::middleware(CekPeran::class.':admin')->group(function () {
