@@ -21,11 +21,12 @@ class LaporanController extends Controller
         $d = $this->data($request);
 
         return response()->streamDownload(function () use ($d) {
-            $f = fopen('php://output', 'w');
-            fwrite($f, "\xEF\xBB\xBF");
+            // Disusun di memori dulu, lalu dikirim sebagai UTF-16LE bertanda BOM dengan
+            // pemisah tab: Excel memisahkannya per kolom tanpa bergantung pada setelan wilayah.
+            $f = fopen('php://temp', 'w+');
             // Cegah teks diagnosis dibaca Excel sebagai rumus.
             $aman = fn ($v) => preg_match('/^[=+\-@]/', (string) $v) ? "'".$v : $v;
-            $tulis = fn (array $baris) => fputcsv($f, array_map($aman, $baris), ';', '"', '');
+            $tulis = fn (array $baris) => fputcsv($f, array_map($aman, $baris), "\t", '"', '');
 
             $tulis(['Laporan TazkiaMedika', $d['dari'], $d['sampai']]);
             $tulis(['Total kunjungan', $d['totalKunjungan']]);
@@ -39,8 +40,10 @@ class LaporanController extends Controller
             foreach ($d['stok'] as $s) {
                 $tulis(['Stok '.$s->nama_obat, (int) $s->sisa, $s->satuan]);
             }
+            rewind($f);
+            echo "\xFF\xFE".mb_convert_encoding(stream_get_contents($f), 'UTF-16LE', 'UTF-8');
             fclose($f);
-        }, "laporan_{$d['dari']}_{$d['sampai']}.csv", ['Content-Type' => 'text/csv; charset=UTF-8']);
+        }, "laporan_{$d['dari']}_{$d['sampai']}.csv", ['Content-Type' => 'text/csv; charset=UTF-16LE']);
     }
 
     /** FR-18, FR-19, FR-21. Hanya angka ringkasan, tanpa identitas pasien. */

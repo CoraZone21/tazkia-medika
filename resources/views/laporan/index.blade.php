@@ -1,7 +1,11 @@
 @extends('layout')
 
 @section('isi')
-    <style>@media print { header, nav, .tak-cetak { display: none !important } body { background: #fff } }</style>
+    <style>@media print { header, nav, .tak-cetak { display: none !important } body { background: #fff } }
+        .baris { align-items: flex-end; margin-bottom: 16px }
+        .baris input { width: 180px }
+        .baris button, .baris .tombol { margin-bottom: 12px }
+    </style>
     <h2>Laporan {{ $dari }} s.d. {{ $sampai }}</h2>
 
     <form class="baris tak-cetak" method="get" action="{{ route('laporan.index') }}">

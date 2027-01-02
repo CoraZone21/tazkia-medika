@@ -49,7 +49,9 @@ class LaporanTest extends TestCase
     public function test_unduh_csv(): void
     {
         $isi = $this->get('/laporan/csv')->assertOk()->streamedContent();
-        $this->assertStringContainsString('155000', $isi);
+        $this->assertStringStartsWith("\xFF\xFE", $isi);
+        $teks = mb_convert_encoding(substr($isi, 2), 'UTF-8', 'UTF-16LE');
+        $this->assertStringContainsString("Pendapatan\t155000\n", $teks);
     }
 
     public function test_dokter_tidak_boleh_membuka_laporan(): void
